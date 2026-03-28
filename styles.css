@@ -1,0 +1,363 @@
+/* Premium Magazine Layout Settings & Brand Colors */
+:root {
+    --bg-outside: #e0e0e0;
+    
+    /* Pages */
+    --color-dark: #0f0f0f;
+    --color-offwhite: #ffffff;
+    
+    /* Brand Palette */
+    --brand-gold: #BDAB78;
+    --brand-beige: #DCD1B5;
+    --brand-white: #FFFFFF;
+    --brand-black: #000000;
+    --brand-grey: #666666;
+    --brand-lightgrey: #e8e8e8;
+    
+    /* Fonts */
+    --font-heading: 'Libre Franklin', sans-serif;
+    --font-body: 'Libre Franklin', sans-serif;
+
+    /* Highlight Colors */
+    --color-red: #CC0028;
+    --color-blue: #0EE2DA;
+    --color-purple: #7030A0;
+    --color-yellow: #FFEE5C;
+}
+
+body {
+    background-color: var(--bg-outside);
+    margin: 0;
+    padding: 3rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+    font-family: var(--font-body);
+    font-size: 10pt;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+/* Utilities */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.z-above { position: relative; z-index: 10; }
+.mt-3 { margin-top: 15pt; }
+.mt-4 { margin-top: 25pt; }
+.mt-5 { margin-top: 40pt; }
+.mb-0 { margin-bottom: 0 !important; }
+.mb-2 { margin-bottom: 10pt; }
+.mb-3 { margin-bottom: 15pt; }
+.mb-4 { margin-bottom: 25pt; }
+.mb-5 { margin-bottom: 40pt; }
+.pr-5 { padding-right: 40pt; }
+.mr-5 { margin-right: 40pt; }
+
+/* Global Text Colors */
+h1, h2, h3, h4, h5 { font-family: var(--font-heading); margin: 0; font-weight: 700; letter-spacing: -0.5px; }
+p { margin: 0 0 12pt 0; }
+ul { margin: 0; padding-left: 15pt; }
+li { margin-bottom: 6pt; }
+
+.text-black { color: var(--brand-black) !important; }
+.text-grey { color: var(--brand-grey) !important; }
+.text-white { color: var(--brand-white) !important; }
+.text-gold { color: var(--brand-gold) !important; }
+.text-body-light { color: var(--brand-beige) !important; }
+
+.bg-dark { background-color: var(--color-dark) !important; }
+.bg-white { background-color: var(--brand-white) !important; }
+.bg-offwhite { background-color: var(--color-offwhite) !important; }
+
+.color-red { color: var(--color-red) !important; }
+.color-blue { color: var(--color-blue) !important; }
+.color-purple { color: var(--color-purple) !important; }
+.color-gold { color: var(--brand-gold) !important; }
+.color-lightgrey { color: var(--brand-lightgrey) !important; }
+.italic { font-style: italic; }
+
+/* A4 Page Container */
+.a4-page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: var(--color-offwhite);
+    color: var(--brand-black);
+}
+
+.dark-page { background-color: var(--color-dark); color: var(--brand-white); }
+.offwhite-page { background-color: var(--color-offwhite); }
+
+.page-padding { padding: 25mm; }
+
+/* Giant Numbers */
+.giant-num-bg {
+    position: absolute;
+    top: 5mm;
+    right: 5mm;
+    font-size: 200pt;
+    font-weight: 900;
+    line-height: 0.8;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+    z-index: 1;
+    letter-spacing: -10px;
+}
+.offwhite-page .giant-num-bg {
+    color: rgba(0,0,0,0.04);
+}
+
+.page-footer-num {
+    position: absolute;
+    bottom: 15mm;
+    left: 25mm;
+    font-size: 16pt;
+    font-weight: 700;
+}
+.page-footer-num.right { left: auto; right: 25mm; }
+
+/* Reusable Magazine Elements */
+.eyebrow {
+    display: block;
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 6pt;
+}
+.mag-heading {
+    font-size: 42pt;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+.intro-large {
+    font-size: 14pt;
+    line-height: 1.6;
+    font-weight: 300;
+    max-width: 80%;
+}
+.huge-icon { width: 36px; height: 36px; }
+
+/* ==== PAGE 1: COVER ==== */
+.cover-layout {
+    background-color: var(--color-dark);
+    color: var(--brand-white);
+    display: flex;
+    flex-direction: column;
+}
+.header-strip {
+    display: flex;
+    justify-content: space-between;
+    padding: 15mm 20mm;
+    font-size: 10pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.mag-title-wrapper {
+    padding: 20mm;
+    z-index: 10;
+}
+.mag-sub { font-size: 16pt; font-weight: 300; letter-spacing: 1px; }
+.mag-title { font-size: 65pt; letter-spacing: -2px; line-height: 1; margin: 5pt 0 15pt; }
+.mag-line { height: 4px; width: 100px; background-color: var(--color-red); margin-bottom: 15pt; }
+.mag-meta { font-size: 10pt; color: var(--brand-beige); line-height: 1.8; }
+
+.hero-image-wrapper {
+    position: relative;
+    height: 40%;
+    width: 100%;
+    margin-top: auto;
+}
+.cover-lion { width: 100%; height: 100%; object-fit: cover; }
+.angled-stripes {
+    position: absolute;
+    bottom: -1px; left: 0; width: 100%; height: 80px;
+    z-index: 5;
+}
+
+.mag-footer-highlights {
+    background-color: var(--brand-white);
+    color: var(--brand-black);
+    padding: 15mm 20mm;
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr;
+    gap: 15mm;
+    z-index: 10;
+}
+.highlight-col h4 { font-size: 12pt; margin-bottom: 6pt; }
+.highlight-col p { font-size: 9pt; margin: 0; }
+.highlight-col.list div { display: flex; align-items: center; gap: 8pt; margin-bottom: 10pt; font-size: 9pt; font-weight: 600;}
+.hl-num { color: var(--brand-gold); font-size: 14pt; }
+
+/* ==== PAGE 2 & 6: SPLIT V PAGE ==== */
+.split-v-page {
+    display: flex; flex-direction: column; position: relative;
+}
+.page-top-image {
+    height: 35%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+}
+.page-bottom-content {
+    height: 65%;
+    padding: 20mm 25mm;
+}
+.mag-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20mm;
+}
+/* TOC */
+.toc-col { position: relative; z-index: 10; }
+.toc-title { font-size: 30pt; line-height: 1; margin-bottom: 20pt; }
+.toc-list { list-style: none; padding: 0; position: relative; z-index: 10; }
+.toc-list li {
+    display: flex; align-items: center; gap: 10pt;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 8pt 0;
+}
+.toc-num { font-size: 14pt; font-weight: 700; color: var(--color-red); }
+.toc-text { font-size: 10pt; font-weight: 600; }
+
+/* Editor Letter */
+.editor-title { font-size: 32pt; margin-bottom: 20pt; letter-spacing: -1px; }
+.drop-cap {
+    float: left;
+    font-size: 55pt;
+    line-height: 0.8;
+    padding-right: 12pt;
+    padding-top: 6pt;
+    color: var(--brand-gold);
+    font-weight: 700;
+}
+.callout-mag {
+    background: rgba(189,171,120,0.1); border-left: 3px solid var(--brand-gold); padding: 15pt; position: relative; z-index: 10;
+}
+.callout-mag.light-mode { background: rgba(0,0,0,0.03); border-left-color: var(--color-blue); }
+.co-icon { width: 24px; height: 24px; margin-bottom: 8pt; }
+.callout-mag h5 { font-size: 12pt; margin-bottom: 5pt; }
+.co-stat { display: flex; align-items: center; gap: 15pt; }
+.co-num { font-size: 40pt; font-weight: 900; line-height: 1; letter-spacing: -2px; }
+.co-num small { font-size: 20pt; }
+.co-text { font-size: 9pt; font-weight: 600; opacity: 0.8; }
+
+/* ==== PAGE 3: IT ==== */
+.flex-between { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 10; }
+.header-thumb { width: auto; height: 120px; object-fit: cover; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);}
+.initiative-grid-mag {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 15mm; position: relative; z-index: 10;
+}
+.mag-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 20pt; border-radius: 4px; position: relative; z-index: 10;
+}
+.card-icon { width: 28px; height: 28px; margin-bottom: 12pt; }
+.card-date { display: inline-block; padding: 3pt 8pt; background: rgba(255,255,255,0.1); font-size: 8pt; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10pt; border-radius: 2px;}
+.mag-card h4 { font-size: 16pt; margin-bottom: 8pt; line-height: 1.2; }
+.mag-card p { font-size: 10pt; margin: 0; }
+
+
+/* ==== PAGE 4: HRIS ==== */
+.mag-columns-2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20mm; position: relative; z-index: 10; }
+.features-list { display: flex; flex-direction: column; gap: 15pt; }
+.feat-row { display: flex; gap: 15pt; align-items: flex-start; }
+.feat-box { width: 12px; height: 12px; margin-top: 5pt; flex-shrink: 0; background-color: var(--brand-gold); }
+.feat-date { font-size: 8pt; text-transform: uppercase; color: var(--brand-grey); letter-spacing: 1px; font-weight: 600; display: block; margin-bottom: 2pt;}
+.feat-text h4 { font-size: 14pt; margin-bottom: 4pt; }
+.feat-text p { font-size: 10pt; margin: 0; }
+
+
+/* ==== PAGE 5: SALES ==== */
+.catalog-grid { display: flex; flex-direction: column; gap: 10mm; position: relative; z-index: 10; }
+.catalog-item { display: flex; gap: 20pt; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10mm; position: relative; z-index: 10;}
+.cat-icon { width: 40px; height: 40px; flex-shrink: 0; }
+.cat-content h4 { font-size: 18pt; margin-bottom: 5pt; }
+.cat-tag { display: inline-block; font-size: 8pt; color: var(--brand-gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8pt; font-weight: 700; }
+.cat-content p { font-size: 11pt; max-width: 90%; margin: 0;}
+
+/* ==== PAGE 6 ==== */
+.flex-align { display: flex; gap: 15pt; align-items: center; }
+.styled-list-dark li { font-size: 10pt; font-weight: 300; line-height: 1.6; margin-bottom: 10pt; }
+
+/* ==== PAGE 7: INFOGRAPHIC MAP ==== */
+.display-flex-col { display: flex; flex-direction: column; position: relative;}
+.header-center { width: 100%; position: relative; z-index: 20;}
+
+.infographic-wrapper {
+    position: relative;
+    width: 100%; height: 100%;
+    margin-top: 10mm;
+    z-index: 15;
+}
+.chip-container {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45mm; height: 45mm;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 25;
+    border: 3px solid var(--brand-gold);
+    box-shadow: 0 0 40px rgba(189,171,120,0.4);
+    background: #000;
+}
+.chip-container .chip { width: 140%; height: 140%; object-fit: cover; position: absolute; top:50%; left:50%; transform: translate(-50%,-50%);}
+
+.info-lines {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none;
+}
+.draw-line { stroke-width: 3; fill: none; stroke-dasharray: 6 6; }
+.draw-line.red { stroke: var(--color-red); }
+.draw-line.blue { stroke: var(--color-blue); }
+.draw-line.purple { stroke: var(--color-purple); }
+.draw-line.gold { stroke: var(--brand-gold); }
+
+.info-node {
+    position: absolute;
+    width: 45mm;
+    height: auto;
+    background: rgba(15,15,15,0.95);
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 30;
+    backdrop-filter: blur(5px);
+}
+/* Absolute placements */
+.pos-tl { top: 10%; left: 5%; transform: translateY(-50%); }
+.pos-tr { top: 10%; right: 5%; transform: translateY(-50%); }
+.pos-bl { top: 90%; left: 5%; transform: translateY(-50%); }
+.pos-br { top: 90%; right: 5%; transform: translateY(-50%); }
+
+.node-head {
+    display: flex; gap: 8pt; align-items: center; padding: 10pt;
+    border-bottom: 1px solid rgba(255,255,255,0.05); font-weight: 700; font-size: 11pt; border-top: 3px solid;
+}
+.border-red { border-top-color: var(--color-red); }
+.border-blue { border-top-color: var(--color-blue); }
+.border-purple { border-top-color: var(--color-purple); }
+.border-gold { border-top-color: var(--brand-gold); }
+.node-head i { width: 18px; height: 18px; }
+.node-body { padding: 10pt; font-size: 8.5pt; line-height: 1.5; }
+
+/* ==== PAGE 8 ==== */
+.bottom-stripes {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 120mm; z-index: 1;
+}
+.shadow-box { padding: 20mm 15mm; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+.accent-line { width: 50px; height: 3px; background-color: var(--color-red); }
+
+/* Print Settings for PDF Export */
+@media print {
+    @page { size: A4 portrait; margin: 0; }
+    body { background: none; padding: 0; gap: 0; }
+    .a4-page {
+        box-shadow: none; margin: 0; page-break-after: always; break-after: page;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+}
